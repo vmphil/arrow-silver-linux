@@ -1,0 +1,40 @@
+Architectures: amd64 arm64
+Codename: forky
+Components: main
+Date: Wed, 23 Dec 2026 18:52:18 +0000
+Description: Arrow Silver Linux official APT update repository
+Label: Arrow Silver Linux
+Origin: Arrow Silver Linux
+Suite: forky
+MD5Sum:
+ 406fe0662814b6e1fafe10b5e0d1b2a4              227 Release
+ e07f79e30f7ad6f0c29ee7eac979c046             3178 main/binary-amd64/Packages
+ 8535c2f96f4cf29da236681fccbed032             1499 main/binary-amd64/Packages.gz
+ 6e1baade4b943a4ad7db1a345f7bb667              104 main/binary-amd64/Release
+ f821ac107e313163481eeeb036e6dbeb             1936 main/binary-arm64/Packages
+ cd3cdc3b30ec5a803d85d0cd351e8196             1011 main/binary-arm64/Packages.gz
+ 447ab51555cd32a15a4dc077bdeaf1d3              104 main/binary-arm64/Release
+SHA1:
+ 2e1b1a0b9f98ad420bbf03d04a4ec9086d865666              227 Release
+ 7bff62f628f7cbca15bb20336cc035cd79e74335             3178 main/binary-amd64/Packages
+ 6286e7ead7ff281405bcd7f09321e9f766409f7c             1499 main/binary-amd64/Packages.gz
+ 26e2ff54c2b1e364b22bf77c1494a910ea90914a              104 main/binary-amd64/Release
+ aba9046e47f8c9f04f529f33ac19c8063105cfda             1936 main/binary-arm64/Packages
+ e5ddef692fbc3b7ac7ff98c312a3041e995db2b5             1011 main/binary-arm64/Packages.gz
+ 148f06a833fc470d0ffd9ba9f59fdde2d65a950f              104 main/binary-arm64/Release
+SHA256:
+ 2ff0e143dc6cbecd269cedda9c6f82cee1b6fbe012bd85651d811ab96dc46184              227 Release
+ 8a0b747a70fcaccacf9385fdaaba99248c5fa348ac88d325dc83dad76fdb9af2             3178 main/binary-amd64/Packages
+ 6bc8d13136908d00e36358bfb25edc89a993e27a22ad3e63dcba244e167a7614             1499 main/binary-amd64/Packages.gz
+ 97c3d48d0a24f02870584e845f515f56c60899fb64b3ea73c50a5306670fb0af              104 main/binary-amd64/Release
+ 8cccb58a1627edab05c759f034148cfa644ce4b3c58a1d301399bd5da85f0ac8             1936 main/binary-arm64/Packages
+ b6de0a3d4f7b253581b4c7b21da8e716f8e335e3ca7cd04a910e800dcee97837             1011 main/binary-arm64/Packages.gz
+ e6edf0af48327d859949ed8c7871b80c7ef0aacd2dbce805b23383286a4d49c3              104 main/binary-arm64/Release
+SHA512:
+ b64d780738cd4ecd624c6bf07204ca0a921e18fb4e8edcec0ee4d830458fecefa514711fb3d2ffb892186a28db282a33837892122fbb6e1afbc37e6a29d51f9b              227 Release
+ cf15ae713c34e1fc9d5bf25da0b2952f91c91f7318e1d0c19536d4467cf09a6c6f345dd661bb078bf365fe478232ab64595fc674905f91cec6b7929db63c3884             3178 main/binary-amd64/Packages
+ 9919859e32d81cc8da5c9dfc99d6865ad5b125b597e319f825bc99aaa3ea657a25abc63b14fc87334dc160d478005217a8a755b5d8daf90ba59ea1823408d7c5             1499 main/binary-amd64/Packages.gz
+ 1fd85ce21ca6f1d3987950192ac5ecac19ed8801dbb4a3960891183f3c6db6fb8f691177b4aa6ba0c7066f326077c81ae8b462b73d56526b0f73ee8c231fc5cf              104 main/binary-amd64/Release
+ 301a52ddb33b9b9cfbe6dcf2242d19b40c9f4ad676105984c3f61f83dcd0aa1c59e240fbfb0eaef8391d1dd274c90a4934651fe5129ec8ca17de864c66b865a5             1936 main/binary-arm64/Packages
+ 5bcd063ed84ac0b42c6ab4f6369a1a564bc2f85e61c9e4fb7bda4b71be4b220766ff9e2f1434381702c338f2e120e9f5bef53d940998a71ade290ab17e61db03             1011 main/binary-arm64/Packages.gz
+ 0321dd9c2e29ca5da82f18795e288d348129ab02d01b4c7e4cd41fa18a5d021d669d7301d10ffcdf52b60b6dadc839f75f8f26f565dc7aa32eee1d0df455033f              104 main/binary-arm64/Release

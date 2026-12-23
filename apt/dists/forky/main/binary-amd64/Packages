@@ -1,0 +1,65 @@
+Package: arrow-silver-common
+Version: 1.1-3
+Architecture: all
+Maintainer: Vm Phil <vmphil@users.noreply.github.com>
+Depends: xfce4-power-manager, xfce4-power-manager-plugins, mesa-va-drivers, mesa-vdpau-drivers, python3
+Filename: pool/main/a/arrow-silver/arrow-silver-common_1.1-3_all.deb
+Size: 5664
+MD5sum: dbdec72da07ebe25f1204610f700cf7f
+SHA1: 4669967b5978ebbf8e56d4dd1967028952998d0e
+SHA256: 1c179e8a90104a7509b88007947b37fd0783cdb68c502b22e336e5864b70d146
+Section: metapackages
+Priority: optional
+Description: Arrow Silver Linux 1.1 common updates and hardware rules
+ Installs Arrow Silver 1.1 common updates:
+  - Backlight udev rule granting video group write access to /sys/class/backlight/*/brightness
+  - XFCE power manager and panel battery plugin packages
+  - Mesa VA-API and VDPAU hardware video decode drivers
+  - Battery indicator on the top panel (panel-1), next to the systray: at XFCE login,
+    moves it back from the bottom dock for users who got the 1.1-2 dock placement
+  - Removal of Calamares and leftover "Install System" launchers on installed
+    systems only (never on a live session, build chroot, or PineTab2 SD card)
+
+Package: arrow-silver-gaming-config
+Version: 1.1-3
+Architecture: amd64
+Maintainer: Vm Phil <vmphil@users.noreply.github.com>
+Depends: wdisplays
+Filename: pool/main/a/arrow-silver/arrow-silver-gaming-config_1.1-3_amd64.deb
+Size: 4856
+MD5sum: f2cde2ad3391362f84099b712ba0a475
+SHA1: 4ad249123866f0b091d0df9ce03e51a63b9fe5ea
+SHA256: 531fdbd5e6a264841a727ba904f71b5638593e33d65526420b9adc254a8d6931
+Section: misc
+Priority: optional
+Description: Arrow Silver Linux 1.1 Gaming default configuration updates
+ Ships updated /etc/skel/.config/sway/config with Super+Q and Super+BackSpace
+ window-close keybindings (while retaining Super+Shift+Q), and appends those
+ two bindings to existing users' ~/.config/sway/config when they are missing.
+ Existing lines are never rewritten or removed, and a backup is saved as
+ ~/.config/sway/config.bak-arrow-silver-1.1 before anything is appended.
+ .
+ Arrow Silver 1.1-3 adds the wdisplays display settings app for Sway, starts
+ the VirtualBox session helpers and a Sway shortcut sheet when Sway starts,
+ and binds Super+Shift+? to show that sheet again. Those lines are appended
+ to existing users' ~/.config/sway/config when missing (backup
+ config.bak-arrow-silver-1.1-3); existing lines are never changed.
+
+Package: arrow-silver-keyring
+Version: 1.1-3
+Architecture: all
+Maintainer: Vm Phil <vmphil@users.noreply.github.com>
+Depends: arrow-silver-common
+Filename: pool/main/a/arrow-silver/arrow-silver-keyring_1.1-3_all.deb
+Size: 3996
+MD5sum: 4fef68fd51cd89af2713ab840fbdf349
+SHA1: 99c804ad39b7804da776266c2752eea49950b681
+SHA256: bbb8f900e976fbaba5d9d93a6c9cbe0382564dff576f128655b0ab8dc5cc5c23
+Section: misc
+Priority: optional
+Description: Arrow Silver Linux APT repository signing key and source
+ Installs the public GPG signing key (/usr/share/keyrings/arrow-silver-archive-keyring.gpg)
+ and deb822 APT source (/etc/apt/sources.list.d/arrow-silver.sources) for
+ Arrow Silver Linux updates hosted on GitHub Pages. Depends on
+ arrow-silver-common so the Arrow Silver 1.1 updates come with it.
+
