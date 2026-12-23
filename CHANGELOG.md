@@ -1,5 +1,16 @@
 # Changelog
 
+## Update 1.1-4 (2026-12-23, delivered through the APT repository)
+
+Published to the signed APT repository only (`https://vmphil.github.io/arrow-silver-linux/apt`). No new images were uploaded for this update. Installed Arrow Silver 1.1 systems get it with `sudo apt update && sudo apt upgrade`. Packages: `arrow-silver-common` (1.1-4, `all`), `arrow-silver-keyring` (1.1-4, `all`), and `arrow-silver-gaming-config` (1.1-4, `amd64`).
+
+1. **Fixed: Sway Lines Not Added To Existing Users (Gaming x64)**
+   - 1.1-3 failed to edit existing Sway configs because of an ID mismatch. The helper scripts `/usr/lib/arrow-silver/sway-1.1-3-add` and `/usr/lib/arrow-silver/sway-close-keys-add` only ran when `/etc/os-release` said `ID=arrow-silver`, but Arrow Silver sets `ID=arrowsilver`, so they exited without changing anything. The new files were installed, but existing users' `~/.config/sway/config` did not get the startup shortcut sheet, the `Super+Shift+?` binding, or the VirtualBox helper line.
+   - 1.1-4 fixes that: both scripts now accept `ID=arrowsilver` (and still accept `ID=arrow-silver`). `/usr/lib/os-release` is not changed.
+   - On upgrade, `arrow-silver-gaming-config` 1.1-4 appends the missing lines to existing users' `~/.config/sway/config`: `exec /usr/local/bin/arrow-silver-vbox-client`, `exec /usr/lib/arrow-silver/sway-shortcuts`, and `bindsym --to-code $mod+Shift+slash exec /usr/lib/arrow-silver/sway-shortcuts`. Lines that are already there (for example added by hand) are not added again, and existing lines are not changed. A backup is saved as `config.bak-arrow-silver-1.1-3`. The changes work after the next Sway login, or after `Super+Shift+C` (reload).
+2. `arrow-silver-common` and `arrow-silver-keyring` are bumped to 1.1-4 so all Arrow Silver packages share one version. Their contents are the same as 1.1-3.
+3. The 1.1-3 changes stay: battery indicator on the top panel next to the systray, `wdisplays` for Sway display settings, the Sway shortcut sheet, and `Super+Shift+?`.
+
 ## Update 1.1-3 (2026-12-23, delivered through the APT repository)
 
 Published to the signed APT repository only (`https://vmphil.github.io/arrow-silver-linux/apt`). No new images were built or uploaded for this update. Installed Arrow Silver 1.1 systems get it with `sudo apt update && sudo apt upgrade`. Packages: `arrow-silver-common` (1.1-3, `all`), `arrow-silver-keyring` (1.1-3, `all`), and `arrow-silver-gaming-config` (1.1-3, `amd64`).
