@@ -1,8 +1,28 @@
 # Changelog
 
+## Update 1.1-5 (2026-12-29, delivered through the APT repository)
+
+Published to the signed APT repository only (`https://vmphil.github.io/arrow-silver-linux/apt`). No new images were built or uploaded for this update. Installed Arrow Silver 1.1 systems get it with `sudo apt update && sudo apt upgrade`. Packages: `arrow-silver-common` (1.1-5, `all`), `arrow-silver-keyring` (1.1-5, `all`), and `arrow-silver-gaming-config` (1.1-5, `amd64`).
+
+This update delivers the 2026-12-28 changes (kernel-level performance tweaks and Synaptic, described in the sections below) to systems that were installed earlier.
+
+1. **Kernel-Level Performance Tweaks (`arrow-silver-common`, all architectures)**
+   - `zram-tools` is a dependency, so compressed swap in RAM is installed on upgrade. `/etc/default/zramswap` belongs to `zram-tools`, so the package does not ship it. Instead, on configure, it appends `ALGO=zstd`, `PERCENT=50`, and `PRIORITY=100` only if that file has no uncommented settings yet, so existing user settings are kept. It then enables and restarts `zramswap.service`.
+   - Ships `/etc/sysctl.d/99-arrow-silver-performance.conf`, `/etc/modules-load.d/arrow-silver-bbr.conf`, and `/etc/udev/rules.d/60-arrow-silver-ioschedulers.rules`, loads the BBR/fq modules, applies the sysctls, and applies the I/O scheduler rules to disks that are already present.
+   - Ships `/etc/default/grub.d/90-arrow-silver-performance.cfg` (`preempt=full`). Because this package is `Architecture: all`, its postinst removes that drop-in again on non-amd64 systems (Base ARM64, PineTab2), matching the images. It runs `update-grub` only when `/boot/grub` and `update-grub` exist.
+2. **Synaptic Package Manager (`arrow-silver-common`)**
+   - `synaptic` is a dependency, so it is installed on upgrade.
+3. **Gaming Tweaks (`arrow-silver-gaming-config`, Gaming x64)**
+   - Ships `/etc/sysctl.d/99-arrow-silver-gaming-performance.conf` (`vm.max_map_count = 1048576`) and `/etc/default/grub.d/95-arrow-silver-gaming-performance.cfg` (`split_lock_detect=off`), then applies the sysctls and runs `update-grub` when available.
+   - Ships `/etc/sway/config.d/60-arrow-silver-polkit-agent.conf`, which starts the MATE polkit agent and runs `xhost +si:localuser:root` in Sway, so `pkexec` apps such as Synaptic can show a password prompt and open under Sway. Adds `mate-polkit` and `x11-xserver-utils` (which provides `xhost`) as dependencies.
+   - The drop-in applies at the next Sway login, or after `Super+Shift+C` (reload).
+4. `arrow-silver-keyring` is bumped to 1.1-5 so all Arrow Silver packages share one version. Its contents are the same as 1.1-4.
+
+The GRUB changes take effect on the next reboot.
+
 ## Kernel-Level Performance Tweaks (2026-12-28, included in the 2026-12-28 images)
 
-Added to the build trees on 2026-12-28. These tweaks ship in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). They are not in the APT repository yet.
+Added to the build trees on 2026-12-28. These tweaks ship in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). Already-installed systems get them through APT update 1.1-5 (2026-12-29).
 
 **All 4 active images (Base x64, Base ARM64, PineTab2, Gaming x64)**
 
@@ -30,11 +50,11 @@ Added to the build trees on 2026-12-28. These tweaks ship in all four images bui
 
 Not changed: no custom kernel (Liquorix/XanMod) and no `mitigations=off`.
 
-APT repository: the same files are staged in `apt-repo/src/arrow-silver-common` (plus `zram-tools` as a dependency) and `apt-repo/src/arrow-silver-gaming-config`, so already-installed systems can get the tweaks later. The package versions are not bumped, and no APT package update is built, signed, or published yet.
+APT repository: these tweaks are delivered to already-installed systems by APT update 1.1-5 (2026-12-29), through `arrow-silver-common` and `arrow-silver-gaming-config`.
 
 ## Synaptic Package Manager (2026-12-28, included in the 2026-12-28 images)
 
-Added to the build trees on 2026-12-28, together with the kernel-level performance tweaks above. Synaptic ships in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). This change is not in the APT repository yet.
+Added to the build trees on 2026-12-28, together with the kernel-level performance tweaks above. Synaptic ships in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). Already-installed systems get it through APT update 1.1-5 (2026-12-29).
 
 1. **Synaptic Package Manager (`synaptic`, All 4 Active Images)**
    - Added `synaptic` (Debian forky 0.92) to Base x64, Base ARM64, PineTab2, and Gaming x64. It is a graphical package manager for installing, removing, and upgrading software, alongside GNOME Software.
@@ -45,7 +65,7 @@ Added to the build trees on 2026-12-28, together with the kernel-level performan
    - Added `/etc/sway/config.d/60-arrow-silver-polkit-agent.conf`, which starts the MATE polkit agent in Sway. The Arrow Silver Sway config includes `/etc/sway/config.d/*`, so new and existing users get it.
    - The Sway polkit agent drop-in also runs `xhost +si:localuser:root`, so Synaptic and other root graphical apps started through `pkexec` can open under Sway/XWayland.
 
-APT repository: `synaptic` is added to the `Depends` of `apt-repo/src/arrow-silver-common`, the same way `zram-tools` was, so already-installed systems can get it later. The package versions are not bumped, and no APT package update is built, signed, or published yet.
+APT repository: `synaptic` is delivered to already-installed systems by APT update 1.1-5 (2026-12-29), as a dependency of `arrow-silver-common`. The Sway polkit agent drop-in is delivered by `arrow-silver-gaming-config` 1.1-5.
 
 ## Update 1.1-4 (2026-12-23, delivered through the APT repository)
 

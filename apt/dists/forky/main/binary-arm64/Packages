@@ -1,13 +1,13 @@
 Package: arrow-silver-common
-Version: 1.1-4
+Version: 1.1-5
 Architecture: all
 Maintainer: Vm Phil <vmphil@users.noreply.github.com>
-Depends: xfce4-power-manager, xfce4-power-manager-plugins, mesa-va-drivers, mesa-vdpau-drivers, python3
-Filename: pool/main/a/arrow-silver/arrow-silver-common_1.1-4_all.deb
-Size: 5668
-MD5sum: 66b3a99eae2cba5c6a915076b44f16bb
-SHA1: 0f399d3d68e11cd5975ad226b419e020b3ec6c45
-SHA256: 24a6a33e1483beaf7e44fb8eaa13ca9b353dc99774bbe4873cb840b538ceab5e
+Depends: xfce4-power-manager, xfce4-power-manager-plugins, mesa-va-drivers, mesa-vdpau-drivers, python3, zram-tools, synaptic
+Filename: pool/main/a/arrow-silver/arrow-silver-common_1.1-5_all.deb
+Size: 7344
+MD5sum: dca5700edb9722d635725a59b95338ed
+SHA1: 6b1f86ac1954cadee41971020d6c240cc687407b
+SHA256: 73b51ddb5cd95737c76501e75701341df7a9a4444c536111d156142f7c544a96
 Section: metapackages
 Priority: optional
 Description: Arrow Silver Linux 1.1 common updates and hardware rules
@@ -19,17 +19,23 @@ Description: Arrow Silver Linux 1.1 common updates and hardware rules
     moves it back from the bottom dock for users who got the 1.1-2 dock placement
   - Removal of Calamares and leftover "Install System" launchers on installed
     systems only (never on a live session, build chroot, or PineTab2 SD card)
+ .
+ Arrow Silver 1.1-5 delivers the 2026-12-28 kernel-level performance tweaks and
+ Synaptic to already-installed systems: zram compressed swap (zram-tools, with
+ /etc/default/zramswap set to zstd, 50%, priority 100 when it has no settings),
+ the performance sysctls, BBR module loading, I/O schedulers by storage type,
+ and the preempt=full GRUB drop-in on amd64 only (removed again on arm64).
 
 Package: arrow-silver-keyring
-Version: 1.1-4
+Version: 1.1-5
 Architecture: all
 Maintainer: Vm Phil <vmphil@users.noreply.github.com>
 Depends: arrow-silver-common
-Filename: pool/main/a/arrow-silver/arrow-silver-keyring_1.1-4_all.deb
-Size: 4000
-MD5sum: 6cd1f85ce09bd367622e710db994fdd7
-SHA1: f25af5145e01126bd3ce094d7de073e2a06298bb
-SHA256: 673d4cde6d988e2a4cfd99c2a5751a5545f7203142369d3fd9a408c73767946d
+Filename: pool/main/a/arrow-silver/arrow-silver-keyring_1.1-5_all.deb
+Size: 3858
+MD5sum: 3086dd6b754c66d0cfb4174e11f24278
+SHA1: fbd326368426c30c346e0b682cf2b45dce7c9d15
+SHA256: b540ca5af70a826f8d13e78639d36ddf70abe87112ad0f388a3cfc05f19c1327
 Section: misc
 Priority: optional
 Description: Arrow Silver Linux APT repository signing key and source
@@ -37,4 +43,7 @@ Description: Arrow Silver Linux APT repository signing key and source
  and deb822 APT source (/etc/apt/sources.list.d/arrow-silver.sources) for
  Arrow Silver Linux updates hosted on GitHub Pages. Depends on
  arrow-silver-common so the Arrow Silver 1.1 updates come with it.
+ .
+ Arrow Silver 1.1-5: bumped so all Arrow Silver packages share one version.
+ Contents are the same as 1.1-4.
 
