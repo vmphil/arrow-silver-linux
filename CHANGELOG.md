@@ -1,5 +1,52 @@
 # Changelog
 
+## Kernel-Level Performance Tweaks (2026-12-28, included in the 2026-12-28 images)
+
+Added to the build trees on 2026-12-28. These tweaks ship in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). They are not in the APT repository yet.
+
+**All 4 active images (Base x64, Base ARM64, PineTab2, Gaming x64)**
+
+1. **zram Compressed Swap In RAM**
+   - `zram-tools` is now installed on Base x64, Base ARM64, and Gaming x64. PineTab2 already had it.
+   - `/etc/default/zramswap` sets `ALGO=zstd`, `PERCENT=50`, `PRIORITY=100`, the same settings PineTab2 already used. PineTab2's own file is unchanged.
+2. **Performance sysctl Settings** (`/etc/sysctl.d/99-arrow-silver-performance.conf`)
+   - `vm.swappiness = 100`, `vm.page-cluster = 0`, and `vm.watermark_boost_factor = 0` make the system prefer the compressed zram swap.
+   - `vm.dirty_background_ratio = 5` and `vm.dirty_ratio = 10` start disk writeback earlier, so big copies to USB drives, SD cards, or eMMC are less likely to stall the desktop.
+   - `net.core.default_qdisc = fq` and `net.ipv4.tcp_congestion_control = bbr` switch TCP to BBR with fq queueing.
+   - `/etc/modules-load.d/arrow-silver-bbr.conf` loads the `tcp_bbr` and `sch_fq` modules (both are modules in Debian's 7.2 kernel) before the sysctl settings are applied.
+   - No keys overlap with `/etc/sysctl.d/99-arrow-silver-hardening.conf`.
+3. **I/O Schedulers By Storage Type** (`/etc/udev/rules.d/60-arrow-silver-ioschedulers.rules`)
+   - NVMe: `none`. Non-rotational SATA/USB/virtio SSDs: `mq-deadline`. Rotating hard disks, SD cards, and eMMC: `bfq`.
+   - Only whole disks are matched (`ENV{DEVTYPE}=="disk"`), so partitions are never touched.
+4. **Full Kernel Preemption** (`/etc/default/grub.d/90-arrow-silver-performance.cfg`, Base x64 and Gaming x64)
+   - Adds `preempt=full` to the GRUB kernel command line on installed systems, for snappier desktop, audio, and frame pacing.
+   - Not added on Base ARM64 or PineTab2: Debian's arm64 kernel 7.2.8 is built without `CONFIG_PREEMPT_DYNAMIC`, so `preempt=full` would do nothing there.
+   - The live ISO/USB boot menus are unchanged; this applies to installed systems.
+
+**Gaming x64 only**
+
+5. **Higher Memory-Mapping Limit** (`/etc/sysctl.d/99-arrow-silver-gaming-performance.conf`): `vm.max_map_count = 1048576`, for Proton/Wine games (matches SteamOS/Fedora). Debian forky's systemd already sets this value in `/usr/lib/sysctl.d/50-default.conf`, so this keeps it explicit.
+6. **Split-Lock Throttling Off** (`/etc/default/grub.d/95-arrow-silver-gaming-performance.cfg`): adds `split_lock_detect=off` so older Windows games under Proton are not slowed down by split-lock detection. It is appended after the EAC flags from `eac.cfg`, which are unchanged.
+
+Not changed: no custom kernel (Liquorix/XanMod) and no `mitigations=off`.
+
+APT repository: the same files are staged in `apt-repo/src/arrow-silver-common` (plus `zram-tools` as a dependency) and `apt-repo/src/arrow-silver-gaming-config`, so already-installed systems can get the tweaks later. The package versions are not bumped, and no APT package update is built, signed, or published yet.
+
+## Synaptic Package Manager (2026-12-28, included in the 2026-12-28 images)
+
+Added to the build trees on 2026-12-28, together with the kernel-level performance tweaks above. Synaptic ships in all four images built on 2026-12-28 (Base x64, Base ARM64, PineTab2, and Gaming x64). This change is not in the APT repository yet.
+
+1. **Synaptic Package Manager (`synaptic`, All 4 Active Images)**
+   - Added `synaptic` (Debian forky 0.92) to Base x64, Base ARM64, PineTab2, and Gaming x64. It is a graphical package manager for installing, removing, and upgrading software, alongside GNOME Software.
+   - The menu entry "Synaptic Package Manager" runs `synaptic-pkexec`, which asks for the administrator password through polkit. `pkexec` and `polkitd` are already installed on all four images, and XFCE starts its polkit agent (`xfce-polkit`).
+   - PineTab2 gets it from its own package list in `build-pinetab2-image.sh`, and also from Base ARM64 if that image is rebuilt first.
+2. **Password Prompts In The Sway Session (Gaming x64)**
+   - Sway had no polkit authentication agent: `xfce-polkit` only starts in XFCE, and the MATE agent autostart is hidden. So apps that ask for a password through `pkexec` (Synaptic, GParted, "Install System") could not show a prompt in Sway.
+   - Added `/etc/sway/config.d/60-arrow-silver-polkit-agent.conf`, which starts the MATE polkit agent in Sway. The Arrow Silver Sway config includes `/etc/sway/config.d/*`, so new and existing users get it.
+   - The Sway polkit agent drop-in also runs `xhost +si:localuser:root`, so Synaptic and other root graphical apps started through `pkexec` can open under Sway/XWayland.
+
+APT repository: `synaptic` is added to the `Depends` of `apt-repo/src/arrow-silver-common`, the same way `zram-tools` was, so already-installed systems can get it later. The package versions are not bumped, and no APT package update is built, signed, or published yet.
+
 ## Update 1.1-4 (2026-12-23, delivered through the APT repository)
 
 Published to the signed APT repository only (`https://vmphil.github.io/arrow-silver-linux/apt`). No new images were uploaded for this update. Installed Arrow Silver 1.1 systems get it with `sudo apt update && sudo apt upgrade`. Packages: `arrow-silver-common` (1.1-4, `all`), `arrow-silver-keyring` (1.1-4, `all`), and `arrow-silver-gaming-config` (1.1-4, `amd64`).
